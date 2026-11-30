@@ -3,657 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eligible? Bureau of Eligibility</title>
-<style>
-/* Layout: one government form on a counter, with eight service windows and a rubber stamp for each result. */
-:root {
-  --counter: #cfddd6;
-  --sheet: #f7fbf8;
-  --ink: #16302b;
-  --muted: #47625a;
-  --line: #8aa79c;
-  --no: #b3261e;
-  --yes: #1c5f45;
-  --maybe: #7a4b00;
-  --tint: #e4eee8;
-  --head: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  --body: Arial, Helvetica, sans-serif;
-  --form: "Courier New", Courier, monospace;
-}
-* { box-sizing: border-box; }
-body { margin: 0; padding: 20px 16px; background: var(--counter); color: var(--ink); font: 17px/1.5 var(--body); }
-main { max-width: 760px; margin: 0 auto; background: var(--sheet); border: 2px solid var(--ink); }
-.masthead { padding: 20px 24px 16px; border-bottom: 2px solid var(--ink); }
-.form-no { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font: 700 14px/1.4 var(--form); color: var(--muted); }
-h1 { margin: 8px 0 0; font: 400 clamp(40px, 9vw, 60px)/1 var(--head); }
-.tagline { margin: 8px 0 0; max-width: 60ch; }
-.notice { margin: 0; padding: 10px 24px; background: var(--tint); border-bottom: 1px solid var(--line); font-size: 15px; }
-#view { padding: 24px; }
-h2 { margin: 0; font: 400 27px/1.25 var(--head); text-wrap: balance; }
-h3 { margin: 0; font: 400 20px/1.3 var(--head); }
-h2:focus { outline: none; }
-p { margin: 0; }
-a { color: var(--yes); }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, a:focus-visible { outline: 3px solid var(--no); outline-offset: 2px; }
-.stack { display: grid; gap: 16px; }
-.windows, .answers { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.windows li, .answers li { border-bottom: 1px solid var(--line); }
-.window { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; width: 100%; padding: 12px 8px; border: 0; background: transparent; text-align: left; }
-.window:hover { background: var(--tint); }
-.win-no { font: 700 15px/1.3 var(--form); color: var(--muted); }
-.win-title { display: block; font: 400 20px/1.25 var(--head); }
-.win-topic { display: block; color: var(--muted); font-size: 15px; }
-.win-status { max-width: 170px; font: 700 14px/1.3 var(--form); text-align: right; }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; font: 700 14px/1.4 var(--form); color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.link { padding: 4px 0; border: 0; background: none; color: var(--yes); text-decoration: underline; }
-.options { display: grid; gap: 10px; }
-.option { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--muted); background: #fff; text-align: left; }
-.option:hover { background: var(--tint); }
-.tag { font: 700 14px/1.6 var(--form); color: var(--muted); }
-.clerk { padding: 14px 16px; border: 1px dashed var(--ink); font: 700 17px/1.45 var(--form); }
-.hint, .sources { font-size: 15px; color: var(--muted); }
-.stamp { justify-self: start; margin: 12px 8px; padding: 8px 18px; border: 5px double currentColor; font: 400 clamp(28px, 8vw, 48px)/1.1 var(--head); text-transform: uppercase; letter-spacing: .05em; transform: rotate(-4deg); }
-.yes { color: var(--yes); }
-.no { color: var(--no); }
-.maybe { color: var(--maybe); }
-.answers li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 16px; padding: 6px 4px; }
-.primary { padding: 11px 18px; border: 2px solid var(--ink); background: var(--ink); color: var(--sheet); }
-.primary:hover { background: var(--yes); }
-.secondary { padding: 11px 18px; border: 2px solid var(--ink); background: transparent; }
-.secondary:hover { background: var(--tint); }
-.row { display: flex; flex-wrap: wrap; gap: 10px; }
-.section { display: grid; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink); }
-.section ul:not(.answers) { display: grid; gap: 6px; margin: 0; padding-left: 22px; }
-@media (max-width: 560px) {
-  .masthead, #view { padding-left: 16px; padding-right: 16px; }
-  .notice { padding-left: 16px; padding-right: 16px; }
-  .window { grid-template-columns: minmax(0, 1fr); }
-  .win-status { max-width: none; text-align: left; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stamp { animation: thud .25s ease-out; }
-  @keyframes thud { from { transform: rotate(-4deg) scale(1.5); } to { transform: rotate(-4deg) scale(1); } }
-}
-</style>
+<title>Eligible? Who Got to Count, Then and Now</title>
+<meta name="description" content="An Ethnic Studies project about who got rights, who was shut out, and the threat to Black voting power today.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="tabs" aria-label="Site pages">
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="history.html">History</a>
+  <a href="quiz.html">Quiz</a>
+  <a href="today.html">Today</a>
+  <a href="sources.html">Sources</a>
+</nav>
 <main>
   <header class="masthead">
-    <div class="form-no"><span>Form WHO-R-U (Rev. 2026)</span><span>Please wait to be judged</span></div>
+    <div class="form-no"><span>Bureau of Eligibility</span><span>Now serving: everyone*</span></div>
     <h1>Eligible?</h1>
-    <p class="tagline">Welcome to the Bureau of Eligibility! Tell us who you are, and we'll tell you what you deserve.</p>
+    <p class="tagline">Who got to count, then and now</p>
   </header>
-  <p class="notice"><strong>This is satire based on real rules.</strong> Answer as yourself or make someone up. Your answers aren't saved or sent anywhere. Results cover the main rules, so real cases could turn out differently.</p>
-  <section id="view"></section>
+
+  <div class="content">
+    <section class="section">
+      <p class="lead">For much of U.S. history, who you were helped decide which rights you got. Tell our clerk who you are and find out how you'd do.</p>
+      <a class="primary" href="quiz.html">See if you qualify</a>
+      <p class="fine">*Restrictions may apply. They usually do.</p>
+    </section>
+
+    <section class="section">
+      <h2>The issue</h2>
+      <p>This project is about how weakening the Voting Rights Act threatens Black voting power today. It follows that change from <em>Shelby County v. Holder</em> (2013) to <em>Louisiana v. Callais</em> (2026). It connects most to <strong>Pan African Studies</strong>.</p>
+      <p>The quiz also includes rules that shut out Native American, Asian American, Latinx, immigrant, and LGBTQ+ people, as well as women. These groups faced different rules, but their stories connect.</p>
+    </section>
+
+    <section class="section">
+      <h2>How the rules changed</h2>
+      <ol class="ledger">
+        <li>
+          <div><span class="year">Then</span><span class="topic">1790</span></div>
+          <div>
+            <h3>Some rules named race</h3>
+            <p>The first naturalization law was only for a "free white person."</p>
+            <p class="sources">Source: <a href="https://www.law.cornell.edu/constitution-conan/article-1/section-8/clause-4/early-u-s-naturalization-laws" target="_blank" rel="noopener">Cornell LII</a></p>
+          </div>
+        </li>
+        <li>
+          <div><span class="year">Later</span><span class="topic">Until 1965</span></div>
+          <div>
+            <h3>Some rules sounded neutral</h3>
+            <p>Louisiana's voting test didn't mention race, but officials used it to keep Black people from registering. In 1965, the Supreme Court called it "not a test but a trap."</p>
+            <p class="sources">Source: <a href="https://www.law.cornell.edu/supremecourt/text/380/145" target="_blank" rel="noopener">Louisiana v. United States</a></p>
+          </div>
+        </li>
+        <li>
+          <div><span class="year">Now</span><span class="topic">2026</span></div>
+          <div>
+            <h3>The fight is over the lines</h3>
+            <p><em>Callais</em> made it much harder to use the Voting Rights Act against district maps. Louisiana, Tennessee, and Alabama now have new maps.</p>
+            <p class="sources">Sources: <a href="https://www.everycrsreport.com/reports/LSB11431.html" target="_blank" rel="noopener">Congressional Research Service</a>; map sources are on the <a href="today.html#maps">Today page</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>My argument</h2>
+      <p class="lead">As federal protection gets weaker, Black voters can still cast a ballot, but new maps can make it harder for them to elect the candidates they choose.</p>
+      <p><a href="today.html">See the evidence</a></p>
+    </section>
+
+    <section class="section">
+      <h2>Why a fake government office?</h2>
+      <p>Official forms can make unfair rules look normal. This site copies the forms, clerks, and stamps, then uses sarcasm to turn them against unfair systems. The jokes are about those systems, not the people they hurt.</p>
+      <p><a href="history.html">Start with the history</a></p>
+    </section>
+  </div>
 </main>
-
-<script>
-/*
-  HOW TO EDIT
-  - Jokes: change the text after "intro:", "remark:", or "line:". Keep the quotation marks and commas.
-  - Facts: the text after "reason:" is real history. Check the source before changing it.
-  - Each quiz has "questions" (what people answer) and "decide" (how their answers become a result).
-  - Results: "yes", "no", and "maybe" set the stamp color and the totals on the home screen.
-*/
-
-const SOURCES = {
-  earlyLaws: ["Cornell LII: early citizenship laws", "https://www.law.cornell.edu/constitution-conan/article-1/section-8/clause-4/early-u-s-naturalization-laws"],
-  dredScott: ["National Archives: Dred Scott", "https://www.archives.gov/milestone-documents/dred-scott-v-sandford"],
-  amend14: ["National Archives: 14th Amendment", "https://www.archives.gov/milestone-documents/14th-amendment"],
-  treaty: ["National Archives: Treaty of Guadalupe Hidalgo", "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"],
-  elk: ["Elk v. Wilkins (1884)", "https://www.law.cornell.edu/supremecourt/text/112/94"],
-  wongKimArk: ["United States v. Wong Kim Ark (1898)", "https://www.law.cornell.edu/supremecourt/text/169/649"],
-  louisiana: ["Louisiana v. United States (1965)", "https://www.law.cornell.edu/supremecourt/text/380/145"],
-  loving: ["Loving v. Virginia (1967)", "https://www.law.cornell.edu/supremecourt/text/388/1"],
-  obergefell: ["Obergefell v. Hodges (2015)", "https://www.law.cornell.edu/supremecourt/text/14-556"],
-  mendezStory: ["National Park Service: the Mendez family", "https://home.nps.gov/articles/000/unveiling-justice-the-mendez-family-s-fight-for-education-equality-and-lasting-legacy.htm"],
-  mendezCase: ["Mendez appeals opinion (1947)", "https://cdn.ca9.uscourts.gov/datastore/general/2017/11/21/Westminster%20School%20Dist.%20of%20Orange%20County%20v.%20Mendez,%20161%20F.%202d%20774%20-%20Circuit.pdf"],
-  bernal: ["Fullerton History: Doss v. Bernal", "https://fullertonhistory.com/2025/12/10/doss-v-bernal-fighting-housing-segregation-in-fullerton/"],
-  bernalPbs: ["PBS SoCal: the Bernal house", "https://www.pbssocal.org/shows/lost-la/bernal-house"],
-  law1952: ["State Department: 1952 immigration law", "https://history.state.gov/milestones/1945-1952/immigration-act"],
-  boutilier: ["Boutilier v. INS (1967)", "https://www.law.cornell.edu/supremecourt/text/387/118"],
-  order10450: ["Executive Order 10450 (1953)", "https://www.archives.gov/federal-register/codification/executive-order/10450.html"],
-  lavender: ["National Archives: the Lavender Scare", "https://www.archives.gov/publications/prologue/2016/summer/lavender.html"],
-  order9980: ["Executive Order 9980 (1948)", "https://www.presidency.ucsb.edu/documents/executive-order-9980-regulations-governing-fair-employment-practices-within-the-federal"],
-  women1962: ["President Kennedy's 1962 memo on women in federal jobs", "https://www.presidency.ucsb.edu/documents/memorandum-equal-opportunity-for-women-the-federal-service"],
-  noncitizens: ["Federal law: noncitizens and voting", "https://www.law.cornell.edu/uscode/text/18/611"],
-  amend26: ["National Archives: 26th Amendment", "https://www.archives.gov/founding-docs/amendments-11-27"],
-  saveErrors: ["ProPublica/Texas Tribune: SAVE mistakes", "https://www.texastribune.org/2026/02/13/save-voter-citizenship-tool-mistakes-confusion/"],
-  saveBill: ["NBC News: SAVE America Act", "https://www.nbcnews.com/politics/congress/trump-save-america-act-congress-voting-restriction-bill-what-know-rcna587813"],
-  saveDocs: ["Bipartisan Policy Center: required documents", "https://bipartisanpolicy.org/article/five-things-to-know-about-the-save-act/"],
-  callais: ["Congressional Research Service: Louisiana v. Callais", "https://www.everycrsreport.com/reports/LSB11431.html"],
-  louisianaMap: ["Legal Defense Fund (advocacy group): Louisiana's new map", "https://legaldefensefund.substack.com/p/redistricting-watch-140-continuing"],
-  memphis: ["Action News 5: Memphis split into three districts", "https://www.actionnews5.com/2026/11/05/state-rep-justin-pearson-concedes-tennessees-district-9-congressional-race/"],
-  alabamaMap: ["Alabama Daily News: Alabama's 2nd District", "https://aldailynews.com/shomari-figures-defeats-rhett-marques-in-2nd-district-race-giving-democrats-a-major-win/"]
-};
-
-const RACES = [
-  ["white", "White"],
-  ["black", "Black"],
-  ["latino", "Hispanic or Latino"],
-  ["asian", "Asian"],
-  ["native", "Native American"],
-  ["mena", "Middle Eastern or North African"],
-  ["pacific", "Native Hawaiian or Pacific Islander"],
-  ["multi", "More than one"],
-  ["skip", "I'd rather not say"]
-];
-const SEXUALITY = [
-  ["straight", "Straight"],
-  ["queer", "Gay, lesbian, bisexual, or queer"],
-  ["skip", "I'd rather not say"]
-];
-const isOneOf = (value, ...list) => list.includes(value);
-const result = (kind, stamp, line, reason, sources, extras) => ({ kind, stamp, line, reason, sources, extras: extras || [] });
-
-const QUIZZES = [
-  {
-    id: "citizenship", title: "Are You Citizen Material?", topic: "Become a U.S. citizen, 1858",
-    intro: "It's 1858. You're free, and you'd like to be a U.S. citizen. How ambitious!",
-    questions: [
-      { key: "good", label: "Good person", q: "Are you a good person?",
-        options: [["yes", "Yes"], ["depends", "Depends who's asking"], ["no", "Not really"]],
-        remark: a => a.good === "no" ? "Honesty! We don't see much of that in government." : "Wonderful. We'll pretend that's the main thing we care about." },
-      { key: "born", label: "Born", q: "Where were you born?",
-        options: [["us", "In the U.S."], ["abroad", "Outside the U.S."]],
-        remark: a => a.born === "us" ? "Born here! That should settle it. It doesn't." : "An immigrant? In a country full of immigrants? Suspicious." },
-      { key: "years", label: "Time in the U.S.", q: "How long have you lived in the U.S.?", when: a => a.born === "abroad",
-        options: [["five", "5 years or more"], ["less", "Less than 5 years"]],
-        remark: () => "Great. Just one more question. It's kind of the only one." },
-      { key: "race", label: "Race or ethnicity", q: "What's your race or ethnicity?", options: RACES }
-    ],
-    decide(a) {
-      const whiteOnly = "In 1858, immigrants could become citizens only if the law saw them as a \"free white person.\"";
-      if (a.race === "skip") return result("maybe", "It depends",
-        "You skipped the only question that mattered. The clerk will now stare at you and guess.",
-        "Race played a big role in who could be a citizen in 1858.", ["earlyLaws", "dredScott"]);
-      if (a.race === "white") {
-        if (a.born === "us") return result("yes", "Approved",
-          "Congratulations on being born white! You must have worked so hard for that.",
-          "Before the 14th Amendment, white people born in the U.S. were generally citizens at birth.", ["wongKimArk"]);
-        if (a.good === "no") return result("no", "Denied",
-          "You're white, but you admitted you're not a good person. Rookie mistake.",
-          "White immigrants could apply after five years, but they also needed good moral character.", ["earlyLaws"]);
-        if (a.years === "less") return result("no", "Come back later",
-          "You're already white, so the hard part's done. Just wait out the five years.",
-          "White immigrants had to live in the U.S. for five years before becoming citizens.", ["earlyLaws"]);
-        return result("yes", "Approved",
-          "Five years here and you're white? What an impressive résumé!",
-          whiteOnly + " They also needed five years here and good moral character.", ["earlyLaws"]);
-      }
-      if (a.race === "black") return a.born === "us"
-        ? result("no", "Denied",
-          "You were born here, but the Supreme Court says you can't be a citizen. Make it make sense.",
-          "In 1857, the <em>Dred Scott</em> ruling said Black people descended from enslaved people weren't U.S. citizens, even if they were free.", ["dredScott"])
-        : result("no", "Denied",
-          "Didn't you read the fine print? It says \"free white person.\" Honestly, it's not even fine print.",
-          whiteOnly + " People of African birth or descent couldn't naturalize until 1870.", ["earlyLaws"]);
-      if (a.race === "native" && a.born === "us") return result("no", "Denied",
-        "Your people were here first, so naturally you're the one who needs permission.",
-        "Members of Native nations generally weren't U.S. citizens unless a treaty or law made them citizens. They belonged to their own nations.", ["elk"]);
-      if (a.born === "abroad") return isOneOf(a.race, "asian", "pacific", "native")
-        ? result("no", "Denied",
-          "Great application! Unfortunately, it was missing one thing: whiteness.",
-          whiteOnly, ["earlyLaws"])
-        : result("maybe", "It depends",
-          "Good news! Someone else gets to decide if you're white enough.",
-          whiteOnly + " Your result could depend on whether officials saw you as white.", ["earlyLaws"]);
-      if (a.race === "latino") return result("maybe", "It depends",
-        "It depends where your family is from, and whether the government feels like keeping a promise.",
-        "Mexicans who stayed on land the U.S. took in 1848 were promised U.S. citizenship unless they chose to stay Mexican citizens. For other Latino families, the answer could be different.", ["treaty"]);
-      return result("maybe", "It depends",
-        "You were born here, but we're still figuring out if that counts. Come back in 10 years. Maybe 40, to be safe.",
-        "The 14th Amendment added birthright citizenship to the Constitution in 1868. In 1898, the Supreme Court ruled that Wong Kim Ark, who was born here to Chinese parents, was a citizen.", ["amend14", "wongKimArk"]);
-    }
-  },
-  {
-    id: "voting", title: "So You Want to Vote?", topic: "Register to vote in Louisiana, 1960",
-    intro: "It's 1960. You're a U.S. citizen over 21 in a Louisiana parish that makes people explain the constitution. What a fun hobby!",
-    questions: [
-      { key: "why", label: "Reason for voting", q: "Why do you want to vote?",
-        options: [["rights", "It's my right"], ["change", "I want to change things"], ["sticker", "I want the sticker"]],
-        remark: a => a.why === "change" ? "Change things? Oh, they're going to hate that." : "Beautiful. Let's see how long that lasts." },
-      { key: "knows", label: "Constitution knowledge", q: "How well do you know the Constitution?",
-        options: [["expert", "I'm basically a lawyer"], ["basics", "I know the basics"], ["skimmed", "I skimmed it once"]],
-        remark: a => a.knows === "skimmed" ? "Skimmed it? Depending on your next answer, that could be plenty." : "Impressive. Let's see if it matters." },
-      { key: "race", label: "Race or ethnicity", q: "Just for our records, what's your race or ethnicity?", options: RACES }
-    ],
-    decide(a) {
-      if (a.race === "white") return result("yes", "Likely approved",
-        a.knows === "skimmed" ? "You skimmed it once? Close enough! Welcome aboard." : "Whatever you said was probably fine. We stopped listening after \"white.\"",
-        "The Supreme Court found that white voters had been allowed to register under much easier rules than the Black applicants who were rejected.", ["louisiana"]);
-      if (a.race === "black") return result("no", "Likely denied",
-        a.knows === "expert" ? "You know more than the registrar, so the registrar says you don't understand it." : "The registrar says your answer is wrong. No, you can't see the right one.",
-        "Less-educated registrars rejected even highly educated Black applicants. In the 21 parishes in the case, the number of registered Black voters fell from 25,361 to 10,351 while white registration went up. The Supreme Court called it \"not a test but a trap.\"", ["louisiana"]);
-      return result("maybe", "It depends",
-        "It's all up to the registrar. Let's hope they had a good breakfast!",
-        "The Supreme Court said registrars had \"virtually uncontrolled\" power to decide who could vote. The case focused on discrimination against Black voters.", ["louisiana"]);
-    }
-  },
-  {
-    id: "marriage", title: "Till the Law Do You Part", topic: "Get married in Virginia, 1960",
-    intro: "It's 1960, and you're getting married in Virginia! The government has some questions about your relationship.",
-    questions: [
-      { key: "love", label: "In love", q: "Are you two in love? No partner? Use your crush.",
-        options: [["yes", "Yes"], ["complicated", "It's complicated"], ["password", "We share a streaming password"]],
-        remark: () => "Aww! That won't affect your application at all." },
-      { key: "same", label: "Same gender", q: "Are you and your partner the same gender?",
-        options: [["no", "No"], ["yes", "Yes"], ["skip", "I'd rather not say"]],
-        remark: () => "Noted. The government is very normal about this." },
-      { key: "race", label: "Race or ethnicity", q: "What's your race or ethnicity?", options: RACES,
-        remark: () => "Thanks. Now we need to check your partner. Romantic, right?" },
-      { key: "partnerRace", label: "Partner's race or ethnicity", q: "What's your partner's race or ethnicity?", options: RACES }
-    ],
-    decide(a) {
-      if (a.same === "yes") return result("no", "Denied",
-        "Love is love, but it's 1960. The clerk just fainted.",
-        "Same-sex couples couldn't legally marry in 1960. The Supreme Court made same-sex marriage legal nationwide in 2015.", ["obergefell"]);
-      if (a.same === "skip") return result("maybe", "It depends",
-        "The government would really like to know. For absolutely no good reason.",
-        "Same-sex couples couldn't legally marry in 1960. Virginia also banned marriages between a white person and someone the law didn't consider white.", ["obergefell", "loving"]);
-      const pair = [a.race, a.partnerRace];
-      const unclear = pair.some(race => isOneOf(race, "latino", "mena", "skip"));
-      const whiteCount = pair.filter(race => race === "white").length;
-      if (unclear) return result("maybe", "It depends",
-        "The form has two boxes: white and \"colored.\" The clerk will pick for you. How thoughtful!",
-        "Virginia banned marriages between someone it classified as white and someone it didn't. Your result depended on how officials classified both of you.", ["loving"]);
-      if (whiteCount === 2) return result("yes", "Approved",
-        a.love === "yes" ? "Both white and in love? We only checked the first part." : "You're both white? Approved! We didn't even ask if this was a good idea.",
-        "Virginia's law let two white people marry each other.", ["loving"]);
-      if (whiteCount === 1) return result("no", "Denied",
-        "Your marriage would be a felony. Virginia is for lovers. Terms and conditions apply.",
-        "Breaking this law could mean one to five years in prison. There was a narrow exception for people who were otherwise white and had no more than one-sixteenth Native American ancestry. In 1967, <em>Loving v. Virginia</em> struck down bans like this.", ["loving"]);
-      return result("yes", "Approved",
-        "Neither of you is white, so Virginia suddenly doesn't care. Very subtle.",
-        "Virginia banned interracial marriage only when one person was white. People of different races could marry each other if neither was white.", ["loving"]);
-    }
-  },
-  {
-    id: "school", title: "Pick a School. No, Not That One.", topic: "Go to school in Westminster, Orange County, 1944",
-    intro: "It's 1944, and you're a kid enrolling at the mostly white school in Westminster. Bring your pencils!",
-    questions: [
-      { key: "grades", label: "Grades", q: "How are your grades?",
-        options: [["great", "Straight A's"], ["okay", "Pretty good"], ["bad", "We don't talk about those"]],
-        remark: () => "Great, we'll put that in a folder nobody opens." },
-      { key: "race", label: "Race or ethnicity", q: "What's your race or ethnicity?", options: RACES,
-        remark: () => "Interesting. We just have two very \"scientific\" follow-up questions." },
-      { key: "surname", label: "Spanish-sounding last name", q: "Does your last name sound Spanish?", when: a => a.race === "latino",
-        options: [["yes", "Yes"], ["no", "No"]],
-        remark: () => "Hmm. Now we need to look at your skin. At a school. For children." },
-      { key: "skin", label: "Skin", q: "How would the school describe your skin?", when: a => a.race === "latino",
-        options: [["lighter", "Lighter"], ["darker", "Darker"], ["skip", "I'd rather not say"]] }
-    ],
-    decide(a) {
-      const family = "In 1944, the Mendez children were turned away from this school because of their skin color and last name. Their lighter-skinned cousins, the Vidaurris, were accepted.";
-      if (a.race === "white") return result("yes", "Approved",
-        a.grades === "bad" ? "Bad grades? No problem! You aced the only test we give: being white." : "You're white? Come on in! We didn't even look at your grades.",
-        family, ["mendezStory"]);
-      if (a.race === "latino") {
-        if (a.surname === "no" && a.skin === "lighter") return result("yes", "Likely approved",
-          "Lighter skin and a less Spanish last name? Suddenly, we have room!",
-          family, ["mendezStory"]);
-        if (a.surname === "yes" && a.skin === "darker") return result("no", "Denied",
-          a.grades === "great" ? "Straight A's? Amazing! Please take them to the other school." : "We made our decision before we opened your folder.",
-          family + " The Mendez family and others sued, winning in 1946 and again on appeal in 1947.", ["mendezStory", "mendezCase"]);
-        return result("maybe", "It depends",
-          "We can't decide based on that, so now we have to stare at you. Very educational.",
-          family, ["mendezStory"]);
-      }
-      if (isOneOf(a.race, "asian", "native")) return result("maybe", "It depends",
-        "State law has a special section just for kids like you. It's not the fun kind of special.",
-        "At the time, California law allowed separate schools for some Asian American and Native American children.", ["mendezCase"]);
-      if (a.race === "black") return result("maybe", "It depends",
-        "State law doesn't allow separate schools for you. So everything must be fair, right?",
-        "The <em>Mendez</em> court said California law allowed segregation only for Native American children and some Asian American children. That didn't guarantee fair treatment for Black children.", ["mendezCase"]);
-      return result("maybe", "It depends",
-        "The school needs time to decide what you look like. Please enjoy the hallway.",
-        family + " Your result could depend on how school officials saw you.", ["mendezStory"]);
-    }
-  },
-  {
-    id: "home", title: "Your Offer Has Been Declined", topic: "Move into a Fullerton neighborhood, early 1943",
-    intro: "It's early 1943. You found the perfect house in Fullerton's Sunnyside neighborhood. The neighbors have thoughts.",
-    questions: [
-      { key: "money", label: "Money", q: "Can you afford the house?",
-        options: [["cash", "Yes, I'm paying cash"], ["loan", "Yes, with a loan"], ["broke", "I have $12 and a dream"]],
-        remark: a => a.money === "broke" ? "Twelve whole dollars! Let's see if money is the real problem." : "Perfect! Money was never going to be the problem." },
-      { key: "neighbor", label: "Neighbor style", q: "What kind of neighbor are you?",
-        options: [["cookies", "I bring everyone cookies"], ["quiet", "I keep to myself"], ["drums", "I play the drums at 2 a.m."]],
-        remark: a => a.neighbor === "drums" ? "Drums at 2 a.m.? The neighbors have much worse priorities." : "How lovely. The neighbors still have one tiny question." },
-      { key: "race", label: "Race or ethnicity", q: "What's your race or ethnicity?", options: RACES }
-    ],
-    decide(a) {
-      const covenant = "This neighborhood had a racial covenant. It barred \"any Mexicans or persons other than of the Caucasian race\" from using or living in the homes. Later in 1943, a judge ruled for the Bernals, a Mexican American family, and threw out the covenant.";
-      if (a.race === "white") {
-        if (a.money === "broke") return result("no", "Denied",
-          "Wow! You got rejected because of money, and not race. How refreshing.",
-          "The covenant wouldn't keep you out, but you'd still need enough money. " + covenant, ["bernal", "bernalPbs"]);
-        return result("yes", "Approved",
-          a.neighbor === "drums" ? "Drums at 2 a.m.? No problem! At least you're white." : "You're white? The neighbors love you already. They don't even know your name.",
-          covenant, ["bernal", "bernalPbs"]);
-      }
-      if (isOneOf(a.race, "mena", "skip")) return result("maybe", "It depends",
-        "The neighbors are holding a meeting about whether you count as white. Yes, really.",
-        covenant + " Your result could depend on how people classified you.", ["bernal", "bernalPbs"]);
-      const line = a.neighbor === "cookies" ? "You brought cookies? So sweet. They brought a lawyer."
-        : a.money === "cash" ? "You're paying cash? Impressive! The answer's still no."
-        : "What a coincidence! This house just became unavailable.";
-      return result("no", isOneOf(a.race, "latino", "multi") ? "Likely denied" : "Denied", line, covenant, ["bernal", "bernalPbs"]);
-    }
-  },
-  {
-    id: "immigration", title: "Welcome to America (Maybe)", topic: "Move to the U.S., 1955",
-    intro: "It's 1955, and you want to move to the U.S. If you already live here, use your family's background.",
-    questions: [
-      { key: "why", label: "Reason for moving", q: "Why do you want to move to America?",
-        options: [["work", "Work"], ["family", "Family"], ["freedom", "Freedom"], ["movie", "I saw it in a movie"]],
-        remark: a => a.why === "freedom" ? "Freedom! Good one. Let's check your paperwork." : "Lovely. Now for what we really want to know." },
-      { key: "region", label: "Family background", q: "Where is your family from?",
-        options: [["nweurope", "Northern or Western Europe"], ["seeurope", "Southern or Eastern Europe"], ["asia", "Asia"], ["africa", "Africa"],
-          ["mideast", "Middle East"], ["latin", "Latin America or the Caribbean"], ["canada", "Canada"], ["pacific", "Pacific Islands"], ["mixed", "More than one or not sure"], ["skip", "I'd rather not say"]],
-        remark: a => a.region === "nweurope" ? "Oh, hello! Your line is right this way." : "Okay! Your line may be a little longer." },
-      { key: "sexuality", label: "Sexuality", q: "And what's your sexuality? For immigration reasons, obviously.", options: SEXUALITY }
-    ],
-    decide(a) {
-      if (a.sexuality === "queer") return result("no", "Denied",
-        "Your paperwork looked great, but the government got weird about your love life.",
-        "A 1952 law banned immigrants with a \"psychopathic personality.\" In 1967, the Supreme Court said Congress meant to include gay people. You could be turned away if officials found out. This ban was removed in 1990.", ["boutilier", "law1990"]);
-      const hidden = a.sexuality === "skip" ? " The government could also reject people it learned were gay." : "";
-      const hiddenSource = a.sexuality === "skip" ? ["boutilier"] : [];
-      if (a.region === "nweurope") return result("yes", "Best odds",
-        "We saved most of the visas for you! No reason. Well, there's one reason.",
-        "About 85% of the yearly quota visas went to people with northern or western European ancestry. You still had to meet the other rules." + hidden, ["law1952", ...hiddenSource]);
-      if (a.region === "asia") return result("no", "Very long odds",
-        "We saved your country some visas! Please share them with everyone else who applied.",
-        "Each Asian country got a minimum quota of 100 visas a year. People of Asian descent could be counted under these quotas because of race, even if they lived somewhere else." + hidden, ["law1952", ...hiddenSource]);
-      if (isOneOf(a.region, "latin", "canada")) return result("maybe", "It depends",
-        "Great news: no quota! Don't worry, we have plenty of other rules.",
-        "The quota system didn't include countries in the Western Hemisphere. Colonies could have different rules, and people of Asian descent could be counted under Asian quotas. You still had to meet the other immigration rules." + hidden, ["law1952", ...hiddenSource]);
-      return result("maybe", "It depends",
-        "You can fight over the leftovers. We call this fairness.",
-        "About 85% of the yearly quota visas went to people with northern or western European ancestry. Your odds depended on your country, your ancestry, and the other rules." + hidden, ["law1952", ...hiddenSource]);
-    }
-  },
-  {
-    id: "job", title: "We're Hiring! (Not You)", topic: "Get a federal government job, late 1953",
-    intro: "It's late 1953, and the federal government is hiring the best person for the job. Some people need not be the best.",
-    questions: [
-      { key: "skill", label: "Qualifications", q: "How qualified are you?",
-        options: [["over", "Overqualified"], ["good", "Qualified"], ["tie", "I own a tie"]],
-        remark: a => a.skill === "tie" ? "A tie? You might be management material." : "Great résumé! Now let's ignore it." },
-      { key: "race", label: "Race or ethnicity", q: "What's your race or ethnicity?", options: RACES,
-        remark: () => "Officially, race doesn't matter here. Officially." },
-      { key: "gender", label: "Gender", q: "What's your gender?",
-        options: [["man", "Man"], ["woman", "Woman"], ["nonbinary", "Nonbinary"], ["skip", "I'd rather not say"]],
-        remark: () => "Got it. One last, totally normal job interview question." },
-      { key: "sexuality", label: "Sexuality", q: "What's your sexuality? It's for national security. Somehow.", options: SEXUALITY }
-    ],
-    decide(a) {
-      if (a.sexuality === "queer") return result("no", "Denied",
-        a.skill === "over" ? "You were overqualified until we asked about your love life." : "You almost got the job. Then we asked about your love life.",
-        "A 1953 order listed \"sexual perversion\" as a security concern. The National Archives says it effectively banned gay men and lesbians from federal jobs. At least 5,000 gay workers are estimated to have lost jobs during the Lavender Scare. The ban on civilian federal jobs ended in 1975.", ["order10450", "lavender"]);
-      const raceBarrier = !isOneOf(a.race, "white", "skip");
-      const genderBarrier = isOneOf(a.gender, "woman", "nonbinary");
-      const raceFact = "A 1948 order banned race discrimination in federal jobs, but a rule on paper didn't guarantee fair treatment.";
-      const genderFact = "Until 1962, federal agencies could limit jobs to just men or just women. These rules didn't account for nonbinary people.";
-      if (raceBarrier && genderBarrier) return result("maybe", "It depends, twice",
-        "Two possible barriers in one application! What a deal.",
-        raceFact + " That order didn't cover sex. " + genderFact + " When barriers like these overlap, that's <strong>intersectionality</strong>.", ["order9980", "women1962"]);
-      if (genderBarrier) return result("maybe", "It depends",
-        a.gender === "woman" ? "You're qualified, but this job may require a man. We're not sure what for." : "Our form only has two boxes. You're ruining our whole filing system.",
-        genderFact, ["women1962"]);
-      if (raceBarrier) return result("maybe", "It depends",
-        "Race discrimination is officially banned, so I'm sure it never happens.",
-        raceFact, ["order9980"]);
-      if (a.sexuality === "skip") return result("maybe", "It depends",
-        "You won't tell us? Don't worry, we have investigators for that.",
-        "A 1953 order led to investigations of federal workers, and it effectively banned gay men and lesbians from federal jobs.", ["order10450", "lavender"]);
-      if (a.race === "skip" || a.gender === "skip") return result("maybe", "It depends",
-        "You left a box blank. The clerk would love to make assumptions.",
-        raceFact + " " + genderFact, ["order9980", "women1962"]);
-      return result("yes", "Best odds",
-        a.skill === "tie" ? "You're a straight white man who owns a tie? When can you start?" : "A straight white man! It's like we wrote the job description for you.",
-        "You wouldn't face the race, gender, or sexuality barriers in this quiz. You still had to meet the other job and security rules.", ["order10450", "order9980", "women1962"]);
-    }
-  },
-  {
-    id: "today", title: "Great News: It's All Fixed!", topic: "Vote in a federal election, 2026",
-    intro: "It's 2026! Everything is fair now, so this should be quick.",
-    questions: [
-      { key: "age", label: "Age", q: "How old are you?",
-        options: [["adult", "18 or older"], ["minor", "Under 18"]],
-        remark: () => "Great! See how easy this is?" },
-      { key: "status", label: "Citizenship", q: "What's your citizenship status?", when: a => a.age === "adult",
-        options: [["born", "U.S. citizen since birth"], ["naturalized", "Became a U.S. citizen later"], ["noncitizen", "Not a U.S. citizen"], ["skip", "I'd rather not say"]],
-        remark: a => a.status === "naturalized" ? "Congratulations! I'm sure every database got the memo." : "Still easy! What could possibly change?" },
-      { key: "papers", label: "Passport or birth/citizenship certificate", q: "Could you find your passport, birth certificate, or citizenship certificate today?", when: a => a.age === "adult" && isOneOf(a.status, "born", "naturalized"),
-        options: [["yes", "Yes"], ["no", "No, or I'm not sure"]],
-        remark: a => a.papers === "yes" ? "Wow, you're organized. Please don't move it." : "No worries! Why would anyone ever ask for that?" },
-      { key: "name", label: "Name matches documents", q: "Does your legal name match the name on your citizenship documents?", when: a => a.age === "adult" && isOneOf(a.status, "born", "naturalized"),
-        options: [["yes", "Yes"], ["no", "No, or I'm not sure"]],
-        remark: a => a.name === "yes" ? "Perfect! Let's talk about your address." : "Did you get married or change your name? Paperwork loves that." },
-      { key: "state", label: "Home", q: "Where do you live?", when: a => a.age === "adult" && isOneOf(a.status, "born", "naturalized"),
-        options: [["ca", "California"], ["la", "Louisiana"], ["tn", "Tennessee"], ["al", "Alabama"], ["other", "Somewhere else"]],
-        remark: a => isOneOf(a.state, "la", "tn", "al") ? "Oh, they have a new map there! Who could've guessed?" : "Noted. Your address can matter more than you'd think." },
-      { key: "race", label: "Race or ethnicity", q: "Last one, and surely it can't still matter: what's your race or ethnicity?", when: a => a.age === "adult" && isOneOf(a.status, "born", "naturalized"),
-        options: RACES }
-    ],
-    decide(a) {
-      if (a.age === "minor") return result("no", "Come back later",
-        "You're too young to vote, but you still get to live with the results. Enjoy!",
-        "The 26th Amendment protects the right to vote for citizens who are 18 or older.", ["amend26"]);
-      if (a.status === "noncitizen") return result("no", "Not eligible",
-        "You can live here, work here, and pay taxes here. But vote for president? Let's not get carried away.",
-        "Federal law generally bars noncitizens from voting in federal elections.", ["noncitizens"]);
-      if (a.status === "skip") return result("maybe", "It depends",
-        "You kept that to yourself. Honestly, good call.",
-        "Only U.S. citizens can generally vote in federal elections.", ["noncitizens"]);
-
-      const extras = [];
-      const sources = ["amend26"];
-      if (a.status === "naturalized") {
-        extras.push("<strong>You became a citizen later:</strong> SAVE is a federal system used to check voter rolls. It has wrongly flagged citizens, especially people born outside the U.S.");
-        sources.push("saveErrors");
-      }
-      if (a.papers === "no") {
-        extras.push("<strong>You may not have your papers handy:</strong> in February 2026, the House passed a bill that would require proof of citizenship to register for federal elections. One study found that up to 21.3 million voting-age citizens can't easily get that proof. The bill may have changed, so check for updates.");
-        sources.push("saveBill", "saveDocs");
-      }
-      if (a.name === "no") {
-        extras.push("<strong>Your name may not match your documents:</strong> under that House bill, you might need another document, such as a marriage certificate. The bill may have changed, so check for updates.");
-        sources.push("saveDocs");
-      }
-      const maps = {
-        la: ["Louisiana's new map cut its majority-Black congressional districts from two to one.", "louisianaMap"],
-        tn: ["Tennessee's new map splits Memphis into three congressional districts.", "memphis"],
-        al: ["Alabama's new map cut the Black share of the 2nd District from nearly 49% to about 40%. The Democrat who represented the district, Shomari Figures, still won in 2026.", "alabamaMap"]
-      };
-      const newMap = maps[a.state];
-      if (newMap) {
-        extras.push(`<strong>${a.race === "black" ? "You're a Black voter in a state with a new map" : "Your state has a new map"}:</strong> ${newMap[0]} This came after <em>Louisiana v. Callais</em> made it much harder to challenge maps under the Voting Rights Act.${a.race === "black" ? " You can still vote, but depending on your district, the new map could make it harder for Black voters to elect the candidates they choose." : ""}`);
-        sources.push(newMap[1], "callais");
-      }
-      const reason = "If you meet your state's other rules, you can register and vote.";
-      if (a.state !== "tn") {
-        sources.push("memphis");
-        if (!newMap) sources.push("callais");
-      }
-      const move = a.state === "tn" ? [] : ["<strong>Now just change your address:</strong> if you moved to Memphis, your city would be split into three congressional districts. You'd have the same right to vote, but maybe not the same power. Lawmakers drew that map after <em>Callais</em> made it much harder to challenge maps under the Voting Rights Act."];
-      const uniqueSources = [...new Set(sources)];
-      if (!extras.length) return result("yes", "Approved, for now",
-        "Congratulations! You get to use a right you already have. Please hold your applause.",
-        reason, uniqueSources, move);
-      const line = a.race === "black" && newMap
-        ? "You can vote! They just rearranged how much it might count. Totally different."
-        : "You can vote! We just found a few things that could get in the way. Totally normal.";
-      return result("yes", "Approved, but...", line, reason, uniqueSources, [...extras, ...move]);
-    }
-  }
-];
-
-SOURCES.law1990 = ["Center for American Progress: LGBT immigrants (advocacy group)", "https://www.americanprogress.org/article/on-the-50th-anniversary-of-the-immigration-and-nationality-act-changes-are-needed-to-protect-lgbt-immigrants/"];
-
-const view = document.getElementById("view");
-const results = {};      // Results and answers stay on this page and disappear when it closes or reloads.
-const lastAnswers = {};  // Remembers answers so people can spot them when the same question comes up again.
-const SHARED = ["race", "sexuality"];
-
-function el(tag, className, html) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (html !== undefined) node.innerHTML = html;
-  return node;
-}
-
-function button(className, label, onClick) {
-  const node = el("button", className, label);
-  node.type = "button";
-  node.addEventListener("click", onClick);
-  return node;
-}
-
-function show(parts, focusTarget) {
-  const stack = el("div", "stack");
-  parts.forEach(part => stack.append(part));
-  view.replaceChildren(stack);
-  if (focusTarget) {
-    focusTarget.tabIndex = -1;
-    focusTarget.focus({ preventScroll: true });
-    view.scrollIntoView({ block: "start" });
-  }
-}
-
-function visibleQuestions(quiz, answers) {
-  return quiz.questions.filter(question => !question.when || question.when(answers));
-}
-
-function showHome(moveFocus) {
-  const heading = el("h2", "", "Pick a window");
-  const list = el("ul", "windows");
-  QUIZZES.forEach((quiz, index) => {
-    const done = results[quiz.id];
-    const item = el("li");
-    item.append(button("window",
-      `<span class="win-no">Window ${index + 1}</span>` +
-      `<span><span class="win-title">${quiz.title}</span><span class="win-topic">${quiz.topic}</span></span>` +
-      `<span class="win-status ${done ? done.kind : ""}">${done ? done.stamp : "Apply now"}</span>`,
-      () => startQuiz(quiz)));
-    list.append(item);
-  });
-  const parts = [heading, el("p", "", "Answer a few personal questions and see if you qualify. We promise to be completely unfair."), list];
-
-  if (QUIZZES.every(quiz => results[quiz.id])) {
-    const count = kind => QUIZZES.filter(quiz => results[quiz.id].kind === kind).length;
-    const ending = el("div", "section");
-    ending.append(
-      el("h3", "", "Your final file"),
-      el("p", "", `Approved or good odds: ${count("yes")}. Denied, told to wait, or long odds: ${count("no")}. It depends: ${count("maybe")}.`),
-      el("p", "", "Who you are shouldn't decide which rights you get. These rules treated it like it should. Today's fights over voting rules and maps show that this isn't just history.")
-    );
-    parts.push(ending);
-  }
-  show(parts, moveFocus ? heading : null);
-}
-
-function startQuiz(quiz) {
-  continueQuiz(quiz, {}, "");
-}
-
-function continueQuiz(quiz, answers, remark) {
-  const visible = visibleQuestions(quiz, answers);
-  const question = visible.find(item => !(item.key in answers));
-  if (question) {
-    showQuestion(quiz, answers, question, visible, remark);
-  } else {
-    const current = {};
-    visible.forEach(item => { current[item.key] = answers[item.key]; });
-    showResult(quiz, current);
-  }
-}
-
-function showQuestion(quiz, answers, question, visible, remark) {
-  const number = visible.indexOf(question) + 1;
-  const bar = el("div", "bar");
-  const links = el("div", "links");
-  links.append(button("link", "All windows", () => showHome(true)));
-  if (number > 1) {
-    links.append(button("link", "Back", () => {
-      const earlier = { ...answers };
-      delete earlier[visible[number - 2].key];
-      continueQuiz(quiz, earlier, "");
-    }));
-  }
-  bar.append(links, el("span", "", `Window ${QUIZZES.indexOf(quiz) + 1} | Question ${number}`));
-
-  const heading = el("h2", "", question.q);
-  const options = el("div", "options");
-  question.options.forEach(([value, label]) => {
-    const wasLast = SHARED.includes(question.key) && lastAnswers[question.key] === value;
-    const choice = button("option", `<span>${label}</span>${wasLast ? "<span class=\"tag\">Your last answer</span>" : ""}`, () => {
-      const updated = { ...answers, [question.key]: value };
-      if (SHARED.includes(question.key)) lastAnswers[question.key] = value;
-      continueQuiz(quiz, updated, question.remark ? question.remark(updated) : "");
-    });
-    choice.dataset.value = value;
-    options.append(choice);
-  });
-
-  const parts = [bar];
-  if (number === 1) parts.push(el("h3", "", `${quiz.title}<br><span class="hint">${quiz.topic}</span>`), el("p", "", quiz.intro));
-  if (remark) parts.push(el("p", "clerk", `Clerk: ${remark}`));
-  parts.push(heading, options);
-  show(parts, heading);
-}
-
-function showResult(quiz, answers) {
-  const outcome = quiz.decide(answers);
-  results[quiz.id] = { kind: outcome.kind, stamp: outcome.stamp };
-  const index = QUIZZES.indexOf(quiz);
-  const heading = el("h2", "", "Your result");
-  const parts = [heading, el("p", `stamp ${outcome.kind}`, outcome.stamp), el("p", "clerk", `Clerk: ${outcome.line}`)];
-
-  const why = el("div", "section");
-  why.append(el("h3", "", "The real reason"), el("p", "", outcome.reason));
-  if (outcome.extras.length) {
-    const list = el("ul");
-    outcome.extras.forEach(text => list.append(el("li", "", text)));
-    why.append(list);
-  }
-  const links = outcome.sources
-    .map(key => `<a href="${SOURCES[key][1]}" target="_blank" rel="noopener">${SOURCES[key][0]}</a>`)
-    .join("; ");
-  why.append(el("p", "sources", `Sources: ${links}`));
-
-  const change = el("div", "section");
-  const list = el("ul", "answers");
-  visibleQuestions(quiz, answers).forEach(question => {
-    const label = question.options.find(([value]) => value === answers[question.key])[1];
-    const item = el("li");
-    const edit = button("link", "Change", () => {
-      const updated = { ...answers };
-      delete updated[question.key];
-      continueQuiz(quiz, updated, "Trying to be someone else? Let's see if that helps.");
-    });
-    edit.setAttribute("aria-label", `Change your answer for ${question.label}`);
-    item.append(el("span", "", `<strong>${question.label}:</strong> ${label}`), edit);
-    list.append(item);
-  });
-  change.append(el("h3", "", "Change one answer and see what happens"), list);
-
-  const row = el("div", "row");
-  if (index < QUIZZES.length - 1) {
-    row.append(button("primary", `Go to Window ${index + 2}`, () => startQuiz(QUIZZES[index + 1])));
-  } else {
-    row.append(button("primary", "See all your results", () => showHome(true)));
-  }
-  if (index < QUIZZES.length - 1) row.append(button("secondary", "All windows", () => showHome(true)));
-  parts.push(why, change, row);
-  show(parts, heading);
-}
-
-showHome(false);
-</script>
 </body>
 </html>
