@@ -202,7 +202,7 @@ const QUIZZES = [
           "In 1857, the <em>Dred Scott</em> ruling said Black people descended from enslaved people weren't U.S. citizens, even if they were free.", ["dredScott"])
         : result("no", "Denied",
           "Didn't you read the fine print? It says \"free white person.\" Honestly, it's not even fine print.",
-          whiteOnly + " People of African birth or descent couldn't naturalize until 1870.", ["earlyLaws"]);
+          whiteOnly + " People born in Africa or with African ancestry couldn't become citizens this way until 1870.", ["earlyLaws"]);
       if (a.race === "native" && a.born === "us") return result("no", "Denied",
         "Your people were here first, so naturally you're the one who needs permission.",
         "Members of Native nations generally weren't U.S. citizens unless a treaty or law made them citizens. They belonged to their own nations.", ["elk"]);
@@ -218,12 +218,12 @@ const QUIZZES = [
         "Mexicans who stayed on land the U.S. took in 1848 were promised U.S. citizenship unless they chose to stay Mexican citizens. For other Latino families, the answer could be different.", ["treaty"]);
       return result("maybe", "It depends",
         "You were born here, but we're still figuring out if that counts. Come back in 10 years. Maybe 40, to be safe.",
-        "The 14th Amendment added birthright citizenship to the Constitution in 1868. In 1898, the Supreme Court ruled that Wong Kim Ark, who was born here to Chinese parents, was a citizen.", ["amend14", "wongKimArk"]);
+        "In 1868, the 14th Amendment made people born in the U.S. citizens, with some exceptions. In 1898, the Supreme Court ruled that Wong Kim Ark, who was born here to Chinese parents, was a citizen.", ["amend14", "wongKimArk"]);
     }
   },
   {
     id: "voting", title: "So You Want to Vote?", topic: "Register to vote in Louisiana, 1960",
-    intro: "It's 1960. You're a U.S. citizen over 21 in a Louisiana parish that makes people explain the constitution. What a fun hobby!",
+    intro: "It's 1960. You're a U.S. citizen over 21 in a part of Louisiana that makes people explain the constitution before they can sign up to vote. What a fun hobby!",
     questions: [
       { key: "why", label: "Reason for voting", q: "Why do you want to vote?",
         options: [["rights", "It's my right"], ["change", "I want to change things"], ["sticker", "I want the sticker"]],
@@ -236,13 +236,13 @@ const QUIZZES = [
     decide(a) {
       if (a.race === "white") return result("yes", "Likely approved",
         a.knows === "skimmed" ? "You skimmed it once? Close enough! Welcome aboard." : "Whatever you said was probably fine. We stopped listening after \"white.\"",
-        "The Supreme Court found that white voters had been allowed to register under much easier rules than the Black applicants who were rejected.", ["louisiana"]);
+        "The Supreme Court found that white people got to sign up to vote under much easier rules than the Black people who were turned away.", ["louisiana"]);
       if (a.race === "black") return result("no", "Likely denied",
-        a.knows === "expert" ? "You know more than the registrar, so the registrar says you don't understand it." : "The registrar says your answer is wrong. No, you can't see the right one.",
-        "Less-educated registrars rejected even highly educated Black applicants. In the 21 parishes in the case, the number of registered Black voters fell from 25,361 to 10,351 while white registration went up. The Supreme Court called it \"not a test but a trap.\"", ["louisiana"]);
+        a.knows === "expert" ? "You know more than the clerk, so the clerk says you don't understand it." : "The clerk says your answer is wrong. No, you can't see the right one.",
+        "Voting officials with less education turned away even highly educated Black people. In the 21 parishes (Louisiana's word for counties) in the case, the number of Black people signed up to vote fell from 25,361 to 10,351, while the number of white voters went up. The Supreme Court called it \"not a test but a trap.\"", ["louisiana"]);
       return result("maybe", "It depends",
-        "It's all up to the registrar. Let's hope they had a good breakfast!",
-        "The Supreme Court said registrars had \"virtually uncontrolled\" power to decide who could vote. The case focused on discrimination against Black voters.", ["louisiana"]);
+        "It's all up to the clerk. Let's hope they had a good breakfast!",
+        "The Supreme Court said voting officials had \"virtually uncontrolled\" power to decide who could vote. The case focused on discrimination against Black voters.", ["louisiana"]);
     }
   },
   {
@@ -319,7 +319,7 @@ const QUIZZES = [
         "At the time, California law allowed separate schools for some Asian American and Native American children.", ["mendezCase"]);
       if (a.race === "black") return result("maybe", "It depends",
         "State law doesn't allow separate schools for you. So everything must be fair, right?",
-        "The <em>Mendez</em> court said California law allowed segregation only for Native American children and some Asian American children. That didn't guarantee fair treatment for Black children.", ["mendezCase"]);
+        "In the <em>Mendez</em> case, the court said California law allowed separate schools only for Native American children and some Asian American children. That didn't guarantee fair treatment for Black children.", ["mendezCase"]);
       return result("maybe", "It depends",
         "The school needs time to decide what you look like. Please enjoy the hallway.",
         family + " Your result could depend on how school officials saw you.", ["mendezStory"]);
@@ -338,7 +338,7 @@ const QUIZZES = [
       { key: "race", label: "Race or ethnicity", q: "What's your race or ethnicity?", options: RACES }
     ],
     decide(a) {
-      const covenant = "This neighborhood had a racial covenant. It barred \"any Mexicans or persons other than of the Caucasian race\" from using or living in the homes. Later in 1943, a judge ruled for the Bernals, a Mexican American family, and threw out the covenant.";
+      const covenant = "This neighborhood had a racial covenant, a written rule that came with the homes. It banned \"any Mexicans or persons other than of the Caucasian race\" from using or living in the homes. Later in 1943, a judge ruled for the Bernals, a Mexican American family, and threw out the covenant.";
       if (a.race === "white") {
         if (a.money === "broke") return result("no", "Denied",
           "Wow! You got rejected because of money, and not race. How refreshing.",
@@ -377,16 +377,16 @@ const QUIZZES = [
       const hiddenSource = a.sexuality === "skip" ? ["boutilier"] : [];
       if (a.region === "nweurope") return result("yes", "Best odds",
         "We saved most of the visas for you! No reason. Well, there's one reason.",
-        "About 85% of the yearly quota visas went to people with northern or western European ancestry. You still had to meet the other rules." + hidden, ["law1952", ...hiddenSource]);
+        "The law gave each country a yearly limit on visas. About 85% of those visas went to people whose families came from northern or western Europe. You still had to meet the other rules." + hidden, ["law1952", ...hiddenSource]);
       if (a.region === "asia") return result("no", "Very long odds",
         "We saved your country some visas! Please share them with everyone else who applied.",
-        "Each Asian country got a minimum quota of 100 visas a year. People of Asian descent could be counted under these quotas because of race, even if they lived somewhere else." + hidden, ["law1952", ...hiddenSource]);
+        "Each Asian country's yearly limit could be as small as 100 visas. People with Asian ancestry could be counted under an Asian country's limit because of their race, even if they lived somewhere else." + hidden, ["law1952", ...hiddenSource]);
       if (isOneOf(a.region, "latin", "canada")) return result("maybe", "It depends",
-        "Great news: no quota! Don't worry, we have plenty of other rules.",
-        "The quota system didn't include countries in the Western Hemisphere. Colonies could have different rules, and people of Asian descent could be counted under Asian quotas. You still had to meet the other immigration rules." + hidden, ["law1952", ...hiddenSource]);
+        "Great news: no yearly limit! Don't worry, we have plenty of other rules.",
+        "These yearly limits didn't apply to countries in North and South America. Colonies could have different rules, and people with Asian ancestry could be counted under Asian limits. You still had to meet the other immigration rules." + hidden, ["law1952", ...hiddenSource]);
       return result("maybe", "It depends",
         "You can fight over the leftovers. We call this fairness.",
-        "About 85% of the yearly quota visas went to people with northern or western European ancestry. Your odds depended on your country, your ancestry, and the other rules." + hidden, ["law1952", ...hiddenSource]);
+        "The law gave each country a yearly limit on visas. About 85% of those visas went to people whose families came from northern or western Europe. Your odds depended on your country, your ancestry, and the other rules." + hidden, ["law1952", ...hiddenSource]);
     }
   },
   {
@@ -406,7 +406,7 @@ const QUIZZES = [
     decide(a) {
       if (a.sexuality === "queer") return result("no", "Denied",
         a.skill === "over" ? "You were overqualified until we asked about your love life." : "You almost got the job. Then we asked about your love life.",
-        "A 1953 order listed \"sexual perversion\" as a security concern. The National Archives says it effectively banned gay men and lesbians from federal jobs. At least 5,000 gay workers are estimated to have lost jobs during the Lavender Scare. The ban on civilian federal jobs ended in 1975.", ["order10450", "lavender"]);
+        "A 1953 order listed \"sexual perversion\" as a security concern. The National Archives says it effectively banned gay men and lesbians from federal jobs. An estimated 5,000 or more gay workers lost their jobs during the Lavender Scare, when the government pushed gay people out of federal jobs. The ban on non-military federal jobs ended in 1975.", ["order10450", "lavender"]);
       const raceBarrier = !isOneOf(a.race, "white", "skip");
       const genderBarrier = isOneOf(a.gender, "woman", "nonbinary");
       const raceFact = "A 1948 order banned race discrimination in federal jobs, but a rule on paper didn't guarantee fair treatment.";
@@ -459,7 +459,7 @@ const QUIZZES = [
         "The 26th Amendment protects the right to vote for citizens who are 18 or older.", ["amend26"]);
       if (a.status === "noncitizen") return result("no", "Not eligible",
         "You can live here, work here, and pay taxes here. But vote for president? Let's not get carried away.",
-        "Federal law generally bars noncitizens from voting in federal elections.", ["noncitizens"]);
+        "Federal law generally doesn't let noncitizens vote in federal elections.", ["noncitizens"]);
       if (a.status === "skip") return result("maybe", "It depends",
         "You kept that to yourself. Honestly, good call.",
         "Only U.S. citizens can generally vote in federal elections.", ["noncitizens"]);
@@ -467,11 +467,11 @@ const QUIZZES = [
       const extras = [];
       const sources = ["amend26"];
       if (a.status === "naturalized") {
-        extras.push("<strong>You became a citizen later:</strong> SAVE is a federal system used to check voter rolls. It has wrongly flagged citizens, especially people born outside the U.S.");
+        extras.push("<strong>You became a citizen later:</strong> SAVE is a government database used to check if people on voter lists are citizens. It has wrongly flagged citizens, especially people born in other countries.");
         sources.push("saveErrors");
       }
       if (a.papers === "no") {
-        extras.push("<strong>You may not have your papers handy:</strong> in February 2026, the House passed a version of the SAVE America Act that would require proof of citizenship to register for federal elections. One study found that up to 21.3 million voting-age citizens can't easily get that proof. The act failed in a June Senate vote and wasn't law as of November 11.");
+        extras.push("<strong>You may not have your papers handy:</strong> in February 2026, the House passed a version of the SAVE America Act that would make people show proof of citizenship, like a passport or birth certificate, to sign up to vote in federal elections. One study found that up to 21.3 million adult citizens can't easily get that proof. The act failed in a June Senate vote and wasn't law as of November 11.");
         sources.push("saveBill", "saveDocs", "saveSenate", "saveStatus");
       }
       if (a.name === "no") {
@@ -479,13 +479,13 @@ const QUIZZES = [
         sources.push("saveDocs", "saveStatus");
       }
       const maps = {
-        la: ["Louisiana's new map cut its majority-Black congressional districts from two to one.", "louisianaMap"],
+        la: ["Louisiana's new map cut its districts where most people are Black from two to one.", "louisianaMap"],
         tn: ["Tennessee's new map splits Memphis into three congressional districts.", "memphis"],
         al: ["Alabama's new map cut the Black share of the 2nd District from nearly 49% to about 40%. The Democrat who represented the district, Shomari Figures, still won in 2026.", "alabamaMap"]
       };
       const newMap = maps[a.state];
       if (newMap) {
-        extras.push(`<strong>${a.race === "black" ? "You're a Black voter in a state with a new map" : "Your state has a new map"}:</strong> ${newMap[0]} This came after <em>Louisiana v. Callais</em> made it much harder to challenge maps under the Voting Rights Act.${a.race === "black" ? " You can still vote, but depending on your district, the new map could make it harder for Black voters to elect the candidates they choose." : ""}`);
+        extras.push(`<strong>${a.race === "black" ? "You're a Black voter in a state with a new map" : "Your state has a new map"}:</strong> ${newMap[0]} This came after a 2026 Supreme Court case, <em>Louisiana v. Callais</em>, made it much harder to fight unfair maps in court.${a.race === "black" ? " You can still vote, but depending on your district, the new map could make it harder for Black voters to elect the candidates they choose." : ""}`);
         sources.push(newMap[1], "callais");
       }
       const reason = "If you meet your state's other rules, you can register and vote.";
@@ -493,7 +493,7 @@ const QUIZZES = [
         sources.push("memphis");
         if (!newMap) sources.push("callais");
       }
-      const move = a.state === "tn" ? [] : ["<strong>Now just change your address:</strong> if you moved to Memphis, your city would be split into three congressional districts. You'd have the same right to vote, but maybe not the same power. Lawmakers drew that map after <em>Callais</em> made it much harder to challenge maps under the Voting Rights Act."];
+      const move = a.state === "tn" ? [] : ["<strong>Now just change your address:</strong> if you moved to Memphis, your city would be split into three congressional districts. You'd have the same right to vote, but maybe not the same power. Lawmakers drew that map after <em>Callais</em> made it much harder to fight unfair maps in court."];
       const uniqueSources = [...new Set(sources)];
       if (!extras.length) return result("yes", "Approved, for now",
         "Congratulations! You get to use a right you already have. Please hold your applause.",
